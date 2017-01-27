@@ -19,7 +19,7 @@ The HtmlFormatter type exposes the following members.
 
 
 ## Constructors
-&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Public method](media/pubmethod.gif "Public method")</td><td><a href="M_Ganss_XSS_HtmlFormatter__ctor">HtmlFormatter</a></td><td>
+&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Public method](API/media/pubmethod.gif "Public method")</td><td><a href="M_Ganss_XSS_HtmlFormatter__ctor">HtmlFormatter</a></td><td>
 Initializes a new instance of the HtmlFormatter class</td></tr></table>&nbsp;
 <a href="#htmlformatter-class">Back to Top</a>
 
