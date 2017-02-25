@@ -1,8 +1,6 @@
-# Welcome to the [TODO: Add project name]
+# Welcome to the HtmlSanitizer wiki
 
 This is a sample conceptual topic. You can use this as a starting point for adding more conceptual content to your help project.
-
-
 
 ## Getting Started
 
