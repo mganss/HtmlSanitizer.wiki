@@ -1,23 +1,42 @@
-# Welcome to the [TODO: Add project name]
+## Introduction
 
-This is a sample conceptual topic. You can use this as a starting point for adding more conceptual content to your help project.
+**HtmlSanitizer** is a .NET library for cleaning HTML fragments and documents from constructs that can lead to [XSS attacks](https://en.wikipedia.org/wiki/Cross-site_scripting).
+It uses [AngleSharp](https://github.com/AngleSharp/AngleSharp) to parse, manipulate, and render HTML and CSS.
 
+Because **HtmlSanitizer** is based on a robust HTML parser it can also shield you from deliberate or accidental
+"tag poisoning," where invalid HTML in one fragment can corrupt the whole document leading to broken layout or style.
 
+### HtmlSanitizer is customizable!
 
-## Getting Started
+In order to facilitate different use cases, **HtmlSanitizer** can be customized at several levels:
+   
+- Configure allowed HTML tags through the property `AllowedTags`. All other tags will be stripped.
+- Configure allowed HTML attributes through the property `AllowedAttributes`. All other attributes will be stripped.
+- Configure allowed CSS property names through the property `AllowedCssProperties`. All other styles will be stripped.
+- Configure allowed CSS [at-rules](https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule) through the property `AllowedAtRules`. All other at-rules will be stripped.
+- Configure allowed URI schemes through the property `AllowedSchemes`. All other URIs will be stripped.
+- Configure HTML attributes that contain URIs (such as `src`, `href`, etc.) through the property `UriAttributes`.
+- Provide a base URI that will be used to resolve relative URIs against.
+- Cancelable events are raised before a tag, attribute, or style is removed.
 
-To get started, add a documentation source to the project (a Visual Studio solution, project, or assembly and XML comments file). See the **Getting Started** topics in the Sandcastle Help File Builder's help file for more information. The following default items are included in this project:
-&nbsp;<ul><li>
-_ContentLayout.content_ - Use the content layout file to manage the conceptual content in the project and define its layout in the table of contents.</li><li>
-The _.\media_ folder - Place images in this folder that you will reference from conceptual content using `medialLink` or `mediaLinkInline` elements. If you will not have any images in the file, you may remove this folder.</li><li>
-The _.\icons_ folder - This contains a default logo for the help file. You may replace it or remove it and the folder if not wanted. If removed or if you change the file name, update the **Transform Args** project properties page by removing or changing the filename in the `logoFile` transform argument. Note that unlike images referenced from conceptual topics, the logo file should have its **BuildAction** property set to `Content`.</li><li>
-The _.\Content_ folder - Use this to store your conceptual topics. You may name the files and organize them however you like. One suggestion is to lay the files out on disk as you have them in the content layout file as shown in this project but the choice is yours. Files can be added via the Solution Explorer or from within the content layout file editor. Files must appear in the content layout file in order to be compiled into the help file.</li></ul>&nbsp;
-See the **Conceptual Content** topics in the Sandcastle Help File Builder's help file for more information. See the **Sandcastle MAML Guide** for details on Microsoft Assistance Markup Language (MAML) which is used to create these topics.
+See the [Hooks]() topic for a breakdown of available endpoints.
 
+### Getting Started
 
+The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. Visit the [Getting Started]() page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
 
-## See Also
+### Installation
 
+Available as a [NuGet package](https://www.nuget.org/packages/HtmlSanitizer/):
 
-#### Other Resources
-<a href="154c0281-5fac-4cfe-91f0-4dd990fa4424">Version History</a><br />
+```language-powershell
+Install-Package HtmlSanitizer
+```
+
+### Options
+
+See the [Options]() topic for a breakdown of available options, including the tags, attributes, and styles allowed by default.
+
+### Examples
+
+The [Examples]() topic contains examples based on the most frequently asked questions in the Issues list. You can also find examples of how **HtmlSanitizer** works in the [test suite](https://github.com/tiesont/HtmlSanitizer/blob/master/test/HtmlSanitizer.Tests/Tests.cs).
