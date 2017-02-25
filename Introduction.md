@@ -21,7 +21,7 @@ See the [Hooks](Hooks.md) topic for a breakdown of available endpoints.
 
 ### Getting Started
 
-The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. Visit the [Getting Started](Getting-Started.md) page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
+The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. The [Getting Started](Getting-Started.md) page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
 
 ### Installation
 
