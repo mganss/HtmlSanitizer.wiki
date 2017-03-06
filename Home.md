@@ -19,11 +19,11 @@ In order to facilitate different use cases, **HtmlSanitizer** can be customized 
 - Provide a base URI that will be used to resolve relative URIs against.
 - Cancelable events are raised before a tag, attribute, or style is removed.
 
-See the [Hooks]() topic for a breakdown of available endpoints.
+See the [Hooks](Hooks) topic for a breakdown of available endpoints.
 
 ### Getting Started
 
-The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. Visit the [Getting Started]() page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
+The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. Visit the [Getting Started](GettingStarted) page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
 
 ### Installation
 
@@ -35,8 +35,8 @@ Install-Package HtmlSanitizer
 
 ### Options
 
-See the [Options]() topic for a breakdown of available options, including the tags, attributes, and styles allowed by default.
+See the [Options](Options) topic for a breakdown of available options, including the tags, attributes, and styles allowed by default.
 
 ### Examples
 
-The [Examples]() topic contains examples based on the most frequently asked questions in the Issues list. You can also find examples of how **HtmlSanitizer** works in the [test suite](https://github.com/tiesont/HtmlSanitizer/blob/master/test/HtmlSanitizer.Tests/Tests.cs).
+The [Examples](Examples) topic contains examples based on the most frequently asked questions in the Issues list. You can also find examples of how **HtmlSanitizer** works in the [test suite](https://github.com/tiesont/HtmlSanitizer/blob/master/test/HtmlSanitizer.Tests/Tests.cs).
