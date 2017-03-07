@@ -2,7 +2,7 @@ Here you will find the default values allowed by **HtmlSanitizer**:
 
 ### Tags
 
-| Tags | | | | | |
+| | | | | | |
 | --- | --- | --- | --- | --- | --- |
 | `a` | `abbr` | `acronym` | `address` | `area` | `article` |
 | `aside` | `b` | `bdi` | `big` | `blockquote` | `br` |
