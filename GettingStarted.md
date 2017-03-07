@@ -30,8 +30,8 @@ Assert.That(sanitized, Is.EqualTo(@"<div style=""background-color: test"">"
     + @"Test<img style=""margin: 10px"" src=""http://www.example.com/test.gif""></div>"));
 ```
 
-The `Sanitize` method has a few overloads. See the [API](API) for a complete breakdown.
+The `Sanitize` method has only one required parameter, `html`, which contains the markup to be sanitized. You may also supply a base URL (used for resolving relative links) and an `IMarkupFormatter` object for formatting the sanitized markup.
 
 ### Try It Yourself
 
-There's an [online demo](http://xss.ganss.org/), plus there's also a [.NET Fiddle](https://dotnetfiddle.net/qqpiDh) you can play with.
+There's an [online demo](http://xss.ganss.org/), and a [.NET Fiddle](https://dotnetfiddle.net/qqpiDh) you can experiment with.
