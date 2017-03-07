@@ -19,7 +19,7 @@ In order to facilitate different use cases, **HtmlSanitizer** can be customized 
 - Provide a base URI that will be used to resolve relative URIs against.
 - Cancelable events are raised before a tag, attribute, or style is removed.
 
-See the [Hooks](Hooks) topic for a breakdown of available endpoints.
+See the [Hooks](Hooks) topic for a breakdown of available events.
 
 ### Getting Started
 
