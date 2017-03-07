@@ -1,4 +1,11 @@
-Here you will find the default values allowed by **HtmlSanitizer**:
+## Sanitizing Options
+
+| Name | Description | Default |
+| --- | --- | --- |
+| `KeepChildNodes` | If `true`, child nodes of elements that are removed will be kept. | `false` |
+| `AllowDataAttributes` | If `true`, all HTML5 data attributes (attributes prefixed with `data-`) are allowed. | `false` |
+
+## Default values allowed by **HtmlSanitizer**:
 
 ### Tags
 
