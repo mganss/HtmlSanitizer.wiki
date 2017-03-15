@@ -1,5 +1,3 @@
-## Hooks
-
 **HtmlSanitizer** provides the following events.
 
 - PostProcessNode (PostProcessNodeEventArgs)
