@@ -1,5 +1,7 @@
 ## Sanitizing Options
 
+**HtmlSanitizer** has a few flags that can be set to affect how the input string is parsed:
+
 | Name | Description | Default |
 | --- | --- | --- |
 | `KeepChildNodes` | If `true`, child nodes of elements that are removed will be kept. | `false` |
@@ -7,7 +9,11 @@
 
 ## Default values allowed by **HtmlSanitizer**:
 
+**HtmlSanitizer** works by [whitelisting](https://en.wikipedia.org/wiki/Whitelist) the content it allows, rather than looking for specific exploits.
+
 ### Tags
+
+The following HTML elements are allowed by default:
 
 | | | | | | |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +35,9 @@
 | `tr` | `tt` | `u` | `ul` | `var` | `wbr` |
 
 ### Attributes
+
+The following attributes are allowed by default:
+
 | | | | | |
 | --- | --- | --- | --- | --- |
 | `abbr` | `accept` | `accept-charset` | `accesskey` | `action` |
@@ -59,6 +68,8 @@ var sanitized = sanitizer.Sanitize(html);
 ```
 
 ### CSS properties
+
+The following properties are allowed when using a `style` attribute:
 
 | | | | |
 | --- | --- | --- | --- |
