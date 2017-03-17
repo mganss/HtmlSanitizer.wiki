@@ -11,7 +11,7 @@
 
 **HtmlSanitizer** works by [whitelisting](https://en.wikipedia.org/wiki/Whitelist) the content it allows, rather than looking for specific exploits.
 
-### Tags
+### Allowed Tags
 
 The following HTML elements are allowed by default:
 
@@ -34,7 +34,7 @@ The following HTML elements are allowed by default:
 | `td` | `textarea` | `tfoot` | `th` | `thead` | `time` |
 | `tr` | `tt` | `u` | `ul` | `var` | `wbr` |
 
-### Attributes
+### Allowed Attributes
 
 The following attributes are allowed by default:
 
@@ -67,7 +67,7 @@ sanitizer.AllowedAttributes.Add("class");
 var sanitized = sanitizer.Sanitize(html);
 ```
 
-### CSS properties
+### Allowed CSS properties
 
 The following properties are allowed when using a `style` attribute:
 
@@ -98,17 +98,17 @@ The following properties are allowed when using a `style` attribute:
 | `vertical-align` | `visibility` | `white-space` | `widows` |
 | `width` | `word-spacing` | `z-index` | |
 
-### CSS at-rules
-`namespace, style`
+### Allowed CSS at-rules
+`namespace`, `style`
 
 `style` refers to style declarations within other at-rules such as `@media`. Disallowing `@namespace` while allowing other types of at-rules can lead to errors.
 Property declarations in `@font-face` and `@viewport` are not sanitized.
 
 _Note:_ the `style` **tag** is disallowed by default.
 
-### URI schemes
+### Allowed URI schemes
 
-``http, https``
+`http`, `https`
 
 _Note:_ [Protocol-relative URLs](http://en.wikipedia.org/wiki/Wikipedia:Protocol-relative_URL)  (e.g. <a href="//github.com">//github.com</a>) are allowed by default (as are other relative URLs).
 
@@ -118,6 +118,6 @@ to allow `mailto:` links:
 sanitizer.AllowedSchemes.Add("mailto");
 ```
 
-### Default attributes that contain URIs
+### Allowed attributes that contain URIs
 
-`action, background, dynsrc, href, lowsrc, src`
+`action`, `background`, `dynsrc`, `href`, `lowsrc`, `src`
