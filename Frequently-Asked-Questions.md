@@ -1,4 +1,4 @@
-#### How to intercept/change the sanitizing?
+#### How can I intercept or change how my content is sanitized?
 
 **HtmlSanitizer** raises a number of events prior to performing it's sanitizing actions, all of which can be overridden by your own delegates. See the [Hooks/Events](Hooks) topic for the available events.
 
