@@ -1,6 +1,6 @@
 - [Introduction](Home)
 - [Getting Started](GettingStarted)
 - [Options](Options)
-- [Hooks](Hooks)
+- [Hooks/Events](Hooks)
 - [Examples](Examples)
 - [API](API)
