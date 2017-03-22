@@ -21,7 +21,7 @@ In order to facilitate different use cases, **HtmlSanitizer** can be customized 
 
 ### Getting Started
 
-The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. The [Getting Started](GettingStarted) page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
+The simplest method to start using **HtmlSanitizer** is to add the NuGet package noted below. The [Getting Started](Getting-Started) page has a more detailed breakdown, including alternative methods for adding **HtmlSanitizer** to your project.
 
 ### Installation
 
