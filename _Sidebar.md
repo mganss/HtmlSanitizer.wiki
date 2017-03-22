@@ -3,4 +3,5 @@
 - [Options](Options)
 - [Hooks/Events](Hooks)
 - [Examples](Examples)
+- [Frequently Asked Questions](FrequentlyAskedQuestions)
 - [API](API)
