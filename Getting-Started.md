@@ -1,5 +1,3 @@
-## Getting Started
-
 The simplest method of getting started is to add the [NuGet package](https://www.nuget.org/packages/HtmlSanitizer/) to your project:
 
 ```language-powershell
