@@ -1,0 +1,383 @@
+                    <header class="class-header">
+                        <p><span>Type:</span> HtmlSanitizer</p>
+                    </header>
+                    <section>
+                        <header class="class-header">
+                            <p>
+                                <span>Namespace:</span> Ganss.XSS
+                            </p>
+                            <p>
+                                <span>Interfaces:</span> <a href="IHtmlSanitizer.html">IHtmlSanitizer</a>
+                            </p>
+                        </header>
+                        <div class="sub-header">
+                            <p class="lead">
+                                Cleans HTML documents and fragments from constructs that can lead to <a href="https://en.wikipedia.org/wiki/Cross-site_scripting">XSS attacks</a>.
+                            </p>
+                            <p>
+                                XSS attacks can occur at several levels within an HTML document or fragment:
+                            </p>
+                            <ul>
+                                <li>HTML Tags (e.g. the &lt;script&gt; tag)</li>
+                                <li>HTML attributes (e.g. the "onload" attribute)</li>
+                                <li>CSS styles (url property values)</li>
+                                <li>malformed HTML or HTML that exploits parser bugs in specific browsers</li>
+                            </ul>
+                            <p>
+                                The HtmlSanitizer class addresses all of these possible attack vectors by using a sophisticated HTML parser (<a href="https://github.com/AngleSharp/AngleSharp">AngleSharp</a>).
+                            </p>
+                            <p>
+                                In order to facilitate different use cases, HtmlSanitizer can be customized at the levels mentioned above:
+                            </p>
+                            <ul>
+                                <li>You can specify the allowed HTML tags through the property <a href="HtmlSanitizer.html#AllowedTags">AllowedTags</a>. All other tags will be stripped.</li>
+                                <li>You can specify the allowed HTML attributes through the property <a href="HtmlSanitizer.html#AllowedAttributes">AllowedAttributes</a>. All other attributes will be stripped.</li>
+                                <li>You can specify the allowed CSS property names through the property <a href="HtmlSanitizer.html#AllowedCssProperties">AllowedCssProperties</a>. All other styles will be stripped.</li>
+                                <li>You can specify the allowed URI schemes through the property <a href="HtmlSanitizer.html#AllowedSchemes">AllowedSchemes</a>. All other URIs will be stripped.</li>
+                                <li>You can specify the HTML attributes that contain URIs (such as "src", "href" etc.) through the property <a href="HtmlSanitizer.html#UriAttributes">UriAttributes</a>.</li>
+                            </ul>
+
+                            <h4>Example:</h4>
+<pre><code class="language-csharp">var sanitizer = new HtmlSanitizer();
+var html = @"&lt;script&gt;alert('xss')&lt;/script&gt;&lt;div onload="" alert('xss')"" style="" background-color: test""&gt;Test&lt;img src="" test.gif"" style="" background-image: url(javascript:alert('xss')); margin: 10px""&gt;&lt;/div&gt;";
+var sanitized = sanitizer.Sanitize(html, "http://www.example.com");
+// -&gt; "&lt;div style="background-color: test"&gt;Test&lt;img style="margin: 10px" src="http://www.example.com/test.gif"&gt;&lt;/div&gt;"</code></pre>
+                        </div>
+
+                        <div class="sections-nav">
+                            <h5>Key</h5>
+                            <ul class="list-inline">
+                                <li class="list-inline-item">
+                                    <span class="badge badge-danger fat-badge">i</span>
+                                    =
+                                    <span>instance</span>
+                                </li>
+                                <li class="list-inline-item">
+                                    <span class="badge badge-info fat-badge">s</span>
+                                    =
+                                    <span>static</span>
+                                </li>
+                            </ul>
+
+                            <h3 id="events" class="section">Events</h3>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#PostProcessNode">PostProcessNode(PostProcessNodeEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs for every node after sanitizing.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#RemovingTag">RemovingTag(RemovingTagEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs before a tag is removed.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#RemovingAttribute">RemovingAttribute(RemovingAttributeEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs before an attribute is removed.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#RemovingStyle">RemovingStyle(RemovingStyleEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs before a style is removed.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#RemovingAtRule">RemovingAtRule(RemovingAtRuleEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs before an at-rule is removed.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#RemovingComment">RemovingComment(RemovingCommentEventArgs)</a>
+                                        </td>
+                                        <td>
+                                            Occurs before a comment is removed.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+
+                            <h3 id="methods" class="section">Methods</h3>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#Sanitize">Sanitize(String)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML body fragment. If a document is given, only the body part will be returned.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#Sanitize">Sanitize(String, String)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML body fragment. If a document is given, only the body part will be returned. Relative URLs will be resolved against the <samp>baseUrl</samp> parameter.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#Sanitize">Sanitize(String, String, IMarkupFormatter)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML body fragment. If a document is given, only the body part will be returned. Relative URLs will be resolved against the <samp>baseUrl</samp> parameter. Sanitized output
+                                            will be formatted using the <samp>outputFormatter</samp> parameter.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#SanitizeDocument">SanitizeDocument(String)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML document. Even if only a fragment is given, a whole document will be returned.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#SanitizeDocument">SanitizeDocument(String, String)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML document. Even if only a fragment is given, a whole document will be returned. Relative URLs will be resolved against the <samp>baseUrl</samp> parameter.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge badge-danger fat-badge">i</span>
+                                            <span class="sr-only">instance</span>
+                                        </td>
+                                        <td>
+                                            <a href="HtmlSanitizer.html#SanitizeDocument">SanitizeDocument(String, String, IMarkupFormatter)</a>
+                                        </td>
+                                        <td>
+                                            Sanitizes the specified HTML document. Even if only a fragment is given, a whole document will be returned. Relative URLs will be resolved against the <samp>baseUrl</samp> parameter. Sanitized output
+                                            will be formatted using the <samp>outputFormatter</samp> parameter.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h3 id="properties" class="section">Properties</h3>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowDataAttributes">AllowDataAttributes</a></td>
+                                        <td>
+                                            Gets or sets a boolean value for allowing all HTML5 data attributes (the attributes prefixed with <code>data-</code>)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowedAtRules">AllowedAtRules</a></td>
+                                        <td>
+                                            Gets or sets the allowed CSS at-rules such as "@media" and "@font-face".
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowedAttributes">AllowedAttributes</a></td>
+                                        <td>
+                                            Gets or sets the allowed HTML attributes such as "href" and "alt".
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowedCssProperties">AllowedCssProperties</a></td>
+                                        <td>
+                                            Gets or sets the allowed CSS properties such as "font" and "margin".
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowedSchemes">AllowedSchemes</a></td>
+                                        <td>
+                                            Gets or sets the allowed HTTP schemes such as "http" and "https".
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#AllowedTags">AllowedTags</a></td>
+                                        <td>
+                                            Gets or sets the allowed HTML tag names such as "a" and "div".
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultHtmlParserFactory">DefaultHtmlParserFactory</a></td>
+                                        <td>
+                                            Gets or sets the default <code>Func</code> object that creates the parser used for parsing the input.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultKeepChildNodes">DefaultKeepChildNodes</a></td>
+                                        <td>
+                                            Gets or sets the default value indicating whether to keep child nodes of elements that are removed. Default is <code>false</code>.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultOutputFormatter">DefaultOutputFormatter</a></td>
+                                        <td>
+                                            Gets or sets the default <code>IMarkupFormatter</code> object used for generating output. Default is <a href="HtmlFormatter.html#Instance">Instance</a>.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DisallowCssPropertyValue">DisallowCssPropertyValue</a></td>
+                                        <td>
+                                            Gets or sets a regex that must not match for legal CSS property values.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#HtmlParserFactory">HtmlParserFactory</a></td>
+                                        <td>
+                                            Gets or sets the <code>Func</code> object the creates the parser used for parsing the input.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#KeepChildNodes">KeepChildNodes</a></td>
+                                        <td>
+                                            Gets or sets a value indicating whether to keep child nodes of elements that are removed. Default is <a href="HtmlSanitizer.html#DefaultKeepChildNodes">DefaultKeepChildNodes</a>.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#OutputFormatter">OutputFormatter</a></td>
+                                        <td>
+                                            Gets or sets the <code>IMarkupFormatter</code> object used for generating output. Default is <a href="HtmlSanitizer.html#DefaultOutputFormatter">DefaultOutputFormatter</a>.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#UriAttributes">UriAttributes</a></td>
+                                        <td>
+                                            Gets or sets the HTML attributes that can contain a URI such as "href".
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h3 id="fields" class="section">Fields</h3>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultAllowedAtRules">DefaultAllowedAtRules</a></td>
+                                        <td>
+                                            The default allowed CSS at-rules.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultAllowedSchemes">DefaultAllowedSchemes</a></td>
+                                        <td>
+                                            The default allowed URI schemes.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultAllowedTags">DefaultAllowedTags</a></td>
+                                        <td>
+                                            The default allowed HTML tag names.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultAllowedAttributes">DefaultAllowedAttributes</a></td>
+                                        <td>
+                                            The default allowed HTML attributes.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultUriAttributes">DefaultUriAttributes</a></td>
+                                        <td>
+                                            The default URI attributes.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultAllowedCssProperties">DefaultAllowedCssProperties</a></td>
+                                        <td>
+                                            The default allowed CSS properties.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td><a href="HtmlSanitizer.html#DefaultDisallowedCssPropertyValue">DefaultDisallowedCssPropertyValue</a></td>
+                                        <td>
+                                            The default regex for disallowed CSS property values.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
