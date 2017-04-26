@@ -8,7 +8,7 @@ You can change the tags, attributes, etc. that are allowed by setting the releve
 
 #### Why is the format of the sanitized markup different than the input format (e.g. close tags)?
 
-The default formatter outputs markup as HTML, which does not use self-closing tags. You can override that behavior by using the [XhtmlFormatter](https://github.com/AngleSharp/AngleSharp/blob/master/src/AngleSharp/Xhtml/XhtmlMarkupFormatter.cs), which will output XML-compliant HTML (i.e. self-closing tags).
+The default formatter outputs markup as HTML, which does not use self-closing tags. You can override that behavior by using the [XhtmlMarkupFormatter](https://github.com/AngleSharp/AngleSharp/blob/master/src/AngleSharp/Xhtml/XhtmlMarkupFormatter.cs), which will output XML-compliant HTML (i.e. self-closing tags).
 
 #### Why is the AngleSharp dependency pinned to a version less than the head revision?
 
