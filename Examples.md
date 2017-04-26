@@ -16,7 +16,7 @@ var sanitizer = new HtmlSanitizer();
 sanitizer.AllowedSchemes.Add("data");
 ```
 
-### EX3 Replacing the default formatter
+### EX3: Replacing the default formatter
 
 The default render mode for sanitized markup is HTML, which means void tags will be normalized to their non-self-closing version. If you require XML-style void tags, use an [XhtmlMarkupFormatter](https://github.com/AngleSharp/AngleSharp/blob/master/src/AngleSharp/Xhtml/XhtmlMarkupFormatter.cs):
 
