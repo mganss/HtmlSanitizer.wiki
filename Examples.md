@@ -27,6 +27,9 @@ var sanitizer = new HtmlSanitizer();
 var formatter = AngleSharp.XHtml.XhtmlMarkupFormatter.Instance;
 var content = @"<p>This image is self-closing: <img src=""some-image.png"" /></p>";
 sanitizer.Sanitize(content, formatter);
+// With default formatter:
+// -> <p>This image is self-closing: <img src="some-image.png"></p>
+// With XhtmlMarkupFormatter:
 // -> <p>This image is self-closing: <img src="some-image.png" /></p>
 ```
 
@@ -41,5 +44,8 @@ var sanitizer = new HtmlSanitizer
 
 var content = @"<p>This image is self-closing: <img src=""some-image.png"" /></p>";
 sanitizer.Sanitize(content);
+// With default formatter:
+// -> <p>This image is self-closing: <img src="some-image.png"></p>
+// With XhtmlMarkupFormatter:
 // -> <p>This image is self-closing: <img src="some-image.png" /></p>
 ```
