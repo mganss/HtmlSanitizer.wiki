@@ -4,7 +4,7 @@ The simplest method of getting started is to add the [NuGet package](https://www
 Install-Package HtmlSanitizer
 ```
 
-If you cannot use NuGet directly in your project, you can also [clone and build the source](https://github.com/mganss/HtmlSanitizer), and then add a reference the **HtmlSanitizer** assembly.
+If you cannot use NuGet directly in your project, you can also [clone and build the source](https://github.com/mganss/HtmlSanitizer), and then add a reference to the **HtmlSanitizer** assembly.
 
 Once you have a reference to the **HtmlSanitizer** assembly, using the library is fairly straightfoward.
 
