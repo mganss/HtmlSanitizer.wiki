@@ -8,9 +8,13 @@
 
 - RemovingStyle (RemovingStyleEventArgs)
 
-- OnRemovingAtRule (RemovingAtRuleEventArgs)
+- RemovingAtRule (RemovingAtRuleEventArgs)
 
 - RemovingComment (RemovingCommentEventArgs)
+
+- RemovingCssClass (RemovingCssClassEventArgs)
+
+- FilterUrl (FilterUrlEventArgs)
 
 Each of these events can be subscribed to, using either delegate methods or lambda expressions, like so:
 
