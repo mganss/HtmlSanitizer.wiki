@@ -77,5 +77,6 @@ private string Sanitize(string text)
 Similar code code can be used to add, remove, or modify other attributes, e.g. add `rel="nofollow"` etc. See also the discussion at [#96](/mganss/HtmlSanitizer/issues/96).
 
 ```c#
-sanitizer.PostProcessNode += (s, e) => (e.Node as IHtmlAnchorElement)?.SetAttribute("target", "_blank");
+sanitizer.PostProcessNode += (s, e) => 
+    (e.Node as IHtmlAnchorElement)?.SetAttribute("target", "_blank");
 ```
