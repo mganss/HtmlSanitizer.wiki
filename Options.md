@@ -9,7 +9,7 @@
 
 ## Default values allowed by **HtmlSanitizer**:
 
-**HtmlSanitizer** works by [whitelisting](https://en.wikipedia.org/wiki/Whitelist) the content it allows, rather than looking for specific exploits.
+**HtmlSanitizer** works by allowing only a set of specific elements/attributes, rather than looking for specific exploits.
 
 ### Allowed Tags
 
