@@ -4,7 +4,7 @@
 
 You can change the tags, attributes, etc. that are allowed by setting the relevent option on your instance of **HtmlSanitizer**. See the [Options](Options) topic for a breakdown of the various allowed values.
 
-**Please note:** HtmlSanitizer is _whitelist-based_, rather than _blacklist-based_. That means that anything **not** included in the allowed values will be stripped.
+**Please note:** HtmlSanitizer is _allowlist-based_, rather than _blocklist-based_. That means that anything **not** included in the allowed values will be stripped.
 
 #### Why is the format of the sanitized markup different than the input format (e.g. close tags)?
 
