@@ -24,7 +24,7 @@ You can specify a formatter for a specific call to `Sanitize()`:
 
 ```csharp
 var sanitizer = new HtmlSanitizer();
-var formatter = AngleSharp.XHtml.XhtmlMarkupFormatter.Instance;
+var formatter = AngleSharp.Xhtml.XhtmlMarkupFormatter.Instance;
 var content = @"<p>This image is self-closing: <img src=""some-image.png"" /></p>";
 sanitizer.Sanitize(content, formatter);
 // With default formatter:
@@ -36,11 +36,9 @@ sanitizer.Sanitize(content, formatter);
 or you can set the formatter used for all calls to `Sanitize()`:
 
 ```csharp
-var formatter = AngleSharp.XHtml.XhtmlMarkupFormatter.Instance;
-var sanitizer = new HtmlSanitizer
-{
-    DefaultOutputFormatter = formatter
-};
+var formatter = AngleSharp.Xhtml.XhtmlMarkupFormatter.Instance;
+HtmlSanitizer.DefaultOutputFormatter = formatter;
+var sanitizer = new HtmlSanitizer();
 
 var content = @"<p>This image is self-closing: <img src=""some-image.png"" /></p>";
 sanitizer.Sanitize(content);
