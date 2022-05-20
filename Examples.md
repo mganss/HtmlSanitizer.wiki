@@ -78,3 +78,5 @@ Similar code code can be used to add, remove, or modify other attributes, e.g. a
 sanitizer.PostProcessNode += (s, e) => 
     (e.Node as IHtmlAnchorElement)?.SetAttribute("target", "_blank");
 ```
+
+Other rels which may be of interest include `external`, `sponsored` and `ugc` (user-generated content).
