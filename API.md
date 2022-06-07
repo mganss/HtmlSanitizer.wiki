@@ -67,7 +67,7 @@ var sanitized = sanitizer.Sanitize(html, "http://www.example.com");
 | | [AllowedAtRules](HtmlSanitizer.html#AllowedAtRules) | Gets or sets the allowed CSS at-rules such as "@media" and "@font-face". |
 | | [AllowedAttributes](HtmlSanitizer.html#AllowedAttributes) | Gets or sets the allowed HTML attributes such as "href" and "alt". |
 | | [AllowedCssProperties](HtmlSanitizer.html#AllowedCssProperties) | Gets or sets the allowed CSS properties such as "font" and "margin". |
-| | [AllowedSchemes](HtmlSanitizer.html#AllowedSchemes) | Gets or sets the allowed HTTP schemes such as "http" and "https". |
+| | [AllowedSchemes](HtmlSanitizer.html#AllowedSchemes) | Gets or sets the allowed URI schemes such as "http" and "https". |
 | | [AllowedTags](HtmlSanitizer.html#AllowedTags) | Gets or sets the allowed HTML tag names such as "a" and "div". |
 | | [DefaultHtmlParserFactory](HtmlSanitizer.html#DefaultHtmlParserFactory) | Gets or sets the default `Func` object that creates the parser used for parsing the input. |
 | | [DefaultKeepChildNodes](HtmlSanitizer.html#DefaultKeepChildNodes) | Gets or sets the default value indicating whether to keep child nodes of elements that are removed. Default is `false`. |
