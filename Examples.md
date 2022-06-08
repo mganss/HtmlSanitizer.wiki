@@ -92,3 +92,15 @@ Keeps all the data attributes prefixed with `bs-` which is useful for preserving
 ```csharp
 sanitizer.RemovingAttribute += (sender, e) => e.Cancel = e.Attribute.Name.StartsWith("data-bs-");
 ```
+
+### EX8: Add external rel
+Add "external" rel for external links.
+```csharp
+sanitizer.PostProcessNode += (sender, e) => 
+{
+    if (e.Node is IHtmlAnchorElement a && !a.Href.StartsWith("https://www.example.com/"))
+    {
+        a.RelationList.Add("external");
+    }
+}
+```
