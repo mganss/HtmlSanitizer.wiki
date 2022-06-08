@@ -80,3 +80,9 @@ sanitizer.PostProcessNode += (s, e) =>
 ```
 
 Other rels which may be of interest include `external`, `sponsored` and `ugc` (user-generated content).
+
+### EX6: Keep CSS classes with a prefix
+Keeps all CSS classes prefixed with `h-` or `p-` which is useful for preserving CSS classes used for microformats such as h-card.
+```csharp
+sanitizer.RemovingCssClass += (sender, e) => e.Cancel = e.CssClass.StartsWith("h-") || e.CssClass.StartsWith("p-");
+```
