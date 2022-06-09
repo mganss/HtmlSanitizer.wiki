@@ -94,7 +94,7 @@ sanitizer.RemovingAttribute += (sender, e) => e.Cancel = e.Attribute.Name.Starts
 ```
 
 ### EX8: Add external rel
-Add "external" rel for external links.
+Add "external" rel to external links.
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
 {
@@ -107,11 +107,11 @@ sanitizer.PostProcessNode += (sender, e) =>
 ```
 
 ### EX9: Remove affiliate query params from links
-Add query params used for affiliate programs.
+Remove query parameters used referral tracking in affiliate programs.
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
 {
-    if (e.Node is IHtmlAnchorElement a && a.HostName.Contains("amazon.")
+    if (e.Node is IHtmlAnchorElement a && a.HostName.Contains("amazon."))
     {
         var search = new UrlSearchParams(a.Search);
         search.Delete("ref");
