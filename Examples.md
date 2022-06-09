@@ -75,8 +75,8 @@ private string Sanitize(string text)
 Similar code code can be used to add, remove, or modify other attributes, e.g. add `rel="nofollow"` etc. See also the discussion at [#96](/mganss/HtmlSanitizer/issues/96).
 
 ```c#
-sanitizer.PostProcessNode += (s, e) => 
-    (e.Node as IHtmlAnchorElement)?.SetAttribute("target", "_blank");
+sanitizer.PostProcessNode += (sender, e) => 
+    (e.Node as IHtmlAnchorElement)?.Target = "_blank";
 ```
 
 Other rels which may be of interest include `external`, `sponsored` and `ugc` (user-generated content).
@@ -98,9 +98,10 @@ Add "external" rel for external links.
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
 {
-    if (e.Node is IHtmlAnchorElement a && !a.Href.StartsWith("https://www.example.com/"))
+    if (e.Node is IHtmlAnchorElement a && a.HostName != "www.example.com")
     {
         a.RelationList.Add("external");
+        a.RelationList.Add("nofollow");
     }
 }
 ```
