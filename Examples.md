@@ -136,3 +136,18 @@ sanitizer.PostProcessNode += (sender, e) =>
     }
 }
 ```
+
+### EX10: Keep images, audio and video only from your CDN
+Prevents the use of the `img`, `audio` and `video` element to load resources that are not on your CDN.
+```csharp
+sanitizer.RemovingTag += (sender, e) => 
+{
+    if (e.Tag is IHtmlVideoElement v && v.Source)
+    {
+        if (!v.Source.StartsWith("https://your-trusted-cdn.example/"))
+        {
+            e.Cancel = true;
+        }
+    }
+}
+```
