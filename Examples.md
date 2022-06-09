@@ -105,3 +105,18 @@ sanitizer.PostProcessNode += (sender, e) =>
     }
 }
 ```
+
+### EX9: Remove affiliate query params from links
+Add query params used for affiliate programs.
+```csharp
+sanitizer.PostProcessNode += (sender, e) => 
+{
+    if (e.Node is IHtmlAnchorElement a && a.HostName.Contains("amazon.")
+    {
+        var search = new UrlSearchParams(a.Search);
+        search.Delete("ref");
+        search.Delete("tag");
+        a.Search = search;
+    }
+}
+```
