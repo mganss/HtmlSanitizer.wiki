@@ -52,7 +52,7 @@ sanitizer.Sanitize(content);
 
 Sometimes you have to deal with arbitrary input that's not HTML but rather some form of [tag soup](https://en.wikipedia.org/wiki/Tag_soup). In these cases you can pre-process your input to encode all opening angle brackets which are not part of actual HTML tags. See also the discussion at [#91](/mganss/HtmlSanitizer/issues/91) and [#126](/mganss/HtmlSanitizer/issues/126).
 
-```C#
+```csharp
 static Regex HtmlRegex = new Regex(@"</?([a-z]+[1-6]?)", RegexOptions.IgnoreCase);
 static HashSet<string> HtmlTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "a", "abbr", "acronym", "address", "applet", "area", "article", "aside", "audio", "b", "base", "bdi", "bdo", "big", "blockquote", "body", "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "command", "datalist", "dd", "del", "details", "dfn", "dir", "div", "dl", "dt", "em", "embed", "fieldset", "figcaption", "figure", "font", "footer", "form", "frame", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html", "i", "iframe", "img", "input", "ins", "isindex", "kbd", "keygen", "label", "legend", "li", "link", "map", "mark", "menu", "meta", "meter", "nav", "noscript", "object", "ol", "optgroup", "option", "output", "p", "param", "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "script", "section", "select", "small", "source", "span", "strike", "strong", "style", "sub", "summary", "sup", "table", "tbody", "td", "textarea", "tfoot", "th", "thead", "time", "title", "tr", "track", "tt", "u", "ul", "var", "video", "wbr" };
 
@@ -74,20 +74,20 @@ private string Sanitize(string text)
 
 Similar code code can be used to add, remove, or modify other attributes, e.g. add `rel="nofollow"` etc. See also the discussion at [#96](/mganss/HtmlSanitizer/issues/96).
 
-```c#
+```csharp
 sanitizer.PostProcessNode += (sender, e) => 
     (e.Node as IHtmlAnchorElement)?.Target = "_blank";
 ```
 
 Other rels which may be of interest include `external`, `sponsored` and `ugc` (user-generated content).
 
-### EX6: Keep CSS classes with a prefix
+### EX6: Keep prefixed CSS classes
 Keeps all the CSS classes prefixed with `h-` or `p-` which is useful for preserving CSS classes used for microformats such as h-card.
 ```csharp
 sanitizer.RemovingCssClass += (sender, e) => e.Cancel = e.CssClass.StartsWith("h-") || e.CssClass.StartsWith("p-");
 ```
 
-### EX7: Keep data attributes with a prefix
+### EX7: Keep prefixed data attributes
 Keeps all the data attributes prefixed with `bs-` which is useful for preserving the data attributes used by Bootstrap.
 ```csharp
 sanitizer.RemovingAttribute += (sender, e) => e.Cancel = e.Attribute.Name.StartsWith("data-bs-");
@@ -107,7 +107,7 @@ sanitizer.PostProcessNode += (sender, e) =>
 ```
 
 ### EX9: Remove affiliate query params from links
-Remove query parameters used referral tracking in affiliate programs.
+Remove query parameters used for referral tracking in affiliate programs.
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
 {
@@ -116,6 +116,22 @@ sanitizer.PostProcessNode += (sender, e) =>
         var search = new UrlSearchParams(a.Search);
         search.Delete("ref");
         search.Delete("tag");
+        a.Search = search;
+    }
+}
+```
+Remove query parameters used by Google Analytics.
+```csharp
+sanitizer.PostProcessNode += (sender, e) => 
+{
+    if (e.Node is IHtmlAnchorElement a)
+    {
+        var search = new UrlSearchParams(a.Search);
+        search.Delete("utm_source");
+        search.Delete("utm_medium");
+        search.Delete("utm_campaign");
+        search.Delete("utm_term");
+        search.Delete("utm_content");
         a.Search = search;
     }
 }
