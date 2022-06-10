@@ -151,3 +151,15 @@ sanitizer.RemovingTag += (sender, e) =>
     }
 }
 ```
+
+### EX11: Keep certain HTML comments
+Keeps HTML comments that fit certain criteria. This example keeps the `<!-- pagebreak -->` comment.
+```csharp
+sanitizer.RemovingComment += (sender, e) => 
+{
+    if (e.Comment.Data == "pagebreak")
+    {
+        e.Cancel = false;
+    }
+}
+```
