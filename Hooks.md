@@ -1,24 +1,17 @@
 **HtmlSanitizer** provides the following events.
 
-- PostProcessNode (PostProcessNodeEventArgs)
+- `PostProcessNode` (PostProcessNodeEventArgs)
+- `RemovingTag` (RemovingTagEventArgs)
+- `RemovingAttribute` (RemovingAttributeEventArgs)
+- `RemovingStyle` (RemovingStyleEventArgs)
+- `RemovingAtRule` (RemovingAtRuleEventArgs)
+- `RemovingComment` (RemovingCommentEventArgs)
+- `RemovingCssClass` (RemovingCssClassEventArgs)
+- `FilterUrl` (FilterUrlEventArgs)
 
-- RemovingTag (RemovingTagEventArgs)
+Each of these events can be subscribed to using either delegate methods or lambda expressions, like so:
 
-- RemovingAttribute (RemovingAttributeEventArgs)
-
-- RemovingStyle (RemovingStyleEventArgs)
-
-- RemovingAtRule (RemovingAtRuleEventArgs)
-
-- RemovingComment (RemovingCommentEventArgs)
-
-- RemovingCssClass (RemovingCssClassEventArgs)
-
-- FilterUrl (FilterUrlEventArgs)
-
-Each of these events can be subscribed to, using either delegate methods or lambda expressions, like so:
-
-```C#
+```csharp
 var sanitizer = new HtmlSanitizer();
 sanitizer.RemovingTag += (sender, e) => e.Cancel = e.Tag.NodeName == "BLINK";
 ```
@@ -33,7 +26,7 @@ tag is present in the input string:
 var sanitizer = new HtmlSanitizer();
 sanitizer.RemovingTag += (sender, e) => 
 {
-    if(e.Tag.NodeName.Equals("BLINK", StringComparison.OrdinalIgnoreCase))
+    if (e.Tag.NodeName.Equals("BLINK", StringComparison.OrdinalIgnoreCase))
     {
         throw new ItsNot1999Exception("blink");
     }
