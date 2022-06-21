@@ -107,7 +107,7 @@ sanitizer.PostProcessNode += (sender, e) =>
 ```
 
 ### EX9: Remove affiliate query params from links
-Remove query parameters used for referral tracking in affiliate programs.
+Remove query parameters used for referral tracking in affiliate programs. DuckDuckGo have a [list of tracking parameters](https://github.com/duckduckgo/privacy-configuration/blob/main/features/tracking-parameters.json).
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
 {
