@@ -7,7 +7,7 @@ var sanitizer = new HtmlSanitizer();
 sanitizer.AllowedSchemes.Add("mailto");
 ```
 
-### EX2: Allowing data URIs
+### EX2: Allowing `data:` URIs
 
 By default, only URIs that begin with `http` or `https` are allowed. This means that markup containing data-URI links will have their URIs stripped when sanitized. To avoid this, add `data` as an allowed scheme:
 
@@ -93,7 +93,7 @@ Keeps all the data attributes prefixed with `bs-` which is useful for preserving
 sanitizer.RemovingAttribute += (sender, e) => e.Cancel = e.Attribute.Name.StartsWith("data-bs-");
 ```
 
-### EX8: Add external rel
+### EX8: Add `rel` attribute to links
 Add "external" rel to external links.
 ```csharp
 sanitizer.PostProcessNode += (sender, e) => 
@@ -160,6 +160,25 @@ sanitizer.RemovingComment += (sender, e) =>
     if (e.Comment.Data == "pagebreak")
     {
         e.Cancel = false;
+    }
+}
+```
+
+### EX12: Replace links with an alternative service
+Replace links with alternative services such as Twitter with [Nitter](https://nitter.net/) or YouTube with [Piped](https://piped.kavin.rocks/).
+```csharp
+sanitizer.PostProcessNode += (sender, e) => 
+{
+    if (e.Node is IHtmlAnchorElement a)
+    {
+        if (a.HostName.Contains("twitter.com"))
+        {
+            a.Href = a.Href.replace('twitter.com', 'nitter.net');
+        }
+        else if (a.HostName.Contains("youtube.com"))
+        {
+            a.Href = a.Href.replace('youtube.com', 'piped.kavin.rocks');
+        }
     }
 }
 ```
