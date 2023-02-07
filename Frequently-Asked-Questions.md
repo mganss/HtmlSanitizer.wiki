@@ -17,3 +17,11 @@ To put it simply, AngleSharp constantly introduces breaking changes in their API
 #### Can I sanitize markup other than HTML (see e.g. #91, #103), like XML or MathML?
 
 Strictly speaking, **yes**. **HtmlSanitizer** is optimized for HTML, though, so you're likely going to have to use some post-processing to get the correct output for other markup syntaxes. You'll also need to configure the [AllowedTags and AllowedAttributes options](Options) for the tags and attributes your markup files can contain.
+
+#### Does HtmlSanitizer support dependency injection?
+
+Yes. For example, in ASP.NET Core you can configure the dependency injection container like this:
+
+```c#
+services.AddSingleton<IHtmlSanitizer, HtmlSanitizer>();
+```
