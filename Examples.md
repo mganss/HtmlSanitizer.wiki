@@ -159,7 +159,7 @@ sanitizer.RemovingComment += (sender, e) =>
 {
     if (e.Comment.Data == "pagebreak")
     {
-        e.Cancel = false;
+        e.Cancel = true;
     }
 }
 ```
