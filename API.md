@@ -1,1 +1,0 @@
-To explore the HtmlSanitizer API, please visit https://www.fuget.org/packages/HtmlSanitizer
