@@ -4,3 +4,4 @@
 - [Hooks/Events](Hooks)
 - [Examples](Examples)
 - [Frequently Asked Questions](Frequently-Asked-Questions)
+- [API Browser](API)
