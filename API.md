@@ -1,1 +1,1 @@
-Visit https://fuget.azurewebsites.net/packages/HtmlSanitizer to review the API for HtmlSanitizer.
+To explore the HtmlSanitizer API, please visit https://fuget.azurewebsites.net/packages/HtmlSanitizer
